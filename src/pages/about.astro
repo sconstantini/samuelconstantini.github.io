@@ -1,0 +1,404 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const experience = [
+  {
+    role: "Key Account Manager",
+    company: "Ailet USA",
+    period: "May 2023 – May 2026",
+    highlights: [
+      "Led executive-level relationships across a 7-country book of business — Coca-Cola, Walmart, Nestlé, Merck, AB InBev, OXXO",
+      "Drove +13.3% ARR growth through proactive account planning, consultative selling, and upselling initiatives",
+      "Reduced churn by 25.2% across enterprise accounts",
+      "Built 12 performance dashboards in HubSpot for customer health, NPS, CSAT, and growth visibility",
+      "Implemented AI-driven Python engagement strategies, increasing customer lifetime value by 12+ months",
+    ],
+  },
+  {
+    role: "Sales Manager",
+    company: "Wattio",
+    period: "May 2022 – May 2023",
+    highlights: [
+      "Owned the full B2B sales cycle from prospecting to closing and onboarding",
+      "Expanded revenue base by +55%, achieving an average ticket of R$5K MRR per client",
+      "Led a team of 3 across onboarding and RevOps",
+      "Utilized Salesforce and HubSpot to manage pipeline and improve forecasting accuracy",
+    ],
+  },
+  {
+    role: "Business Development Analyst",
+    company: "ASAAS",
+    period: "May 2021 – May 2022",
+    highlights: [
+      "Identified 500+ high-fit prospects with 90%+ ICP match accuracy using NLP and Python",
+      "Built automated prospecting frameworks and optimized Salesforce Sales Cloud workflows",
+      "Partnered with SDR, marketing, and sales teams to improve conversion rates and pipeline quality",
+    ],
+  },
+];
+
+const skills = [
+  { label: "Account Management", items: "Enterprise KAM, Renewal Management, Contract Negotiation, Stakeholder Engagement (C-Suite), Consultative Selling, Churn Reduction" },
+  { label: "Revenue & Growth", items: "ARR Growth, Pipeline Management, Forecasting, RevOps, B2B Sales Cycle, Upselling & Cross-Selling" },
+  { label: "CRM & Tech", items: "Salesforce (Sales Cloud, Marketing Cloud), HubSpot, BI Dashboards, Excel (Advanced)" },
+  { label: "Data & Automation", items: "Python, NLP, AI-driven Engagement, API Knowledge, SaaS Architecture" },
+];
+
+const education = [
+  { degree: "B.Sc. Mechanical Engineering", school: "Universidade Federal de Itajubá, Brazil", period: "2009 – 2018" },
+  { degree: "Specialization — Mechanical Engineering", school: "Universität Duisburg-Essen, Germany", period: "2012 – 2014" },
+  { degree: "Specialization — Aerospace Engineering", school: "Universidad Pontificia Bolivariana, Colombia", period: "2011" },
+];
+---
+
+<BaseLayout
+  title="About | Samuel Constantini"
+  description="Builder-minded enterprise SaaS professional with a strong background in Key Account Management, business development, and strategic customer growth."
+>
+  <div class="about-wrapper">
+
+    <!-- Hero -->
+    <section class="about-hero">
+      <div class="about-hero-text">
+        <h1>About me</h1>
+        <p class="about-tagline">Builder-minded KAM. Enterprise SaaS. Data-driven.</p>
+        <p>
+          I'm an enterprise SaaS professional with a strong background in Key Account Management,
+          business development, and strategic customer growth across fintech, real estate intelligence,
+          and technology markets.
+        </p>
+        <p>
+          Over the past years, I've managed complex relationships with large enterprise clients —
+          including The Coca-Cola Company, AB InBev, Nestlé, and Walmart — leading high-value
+          commercial discussions, cross-functional projects, and long-term strategic partnerships.
+          My profile combines commercial execution with deep technical fluency, allowing me to
+          navigate both executive conversations and data-driven environments with credibility.
+        </p>
+        <p>
+          Beyond account management, I naturally operate as a builder and operator. I enjoy creating
+          systems, structuring processes, identifying market inefficiencies, and turning ideas into
+          scalable solutions. I'm particularly motivated by products that solve complex business
+          problems, strengthen decision-making through data, and create long-term value.
+        </p>
+        <div class="about-actions">
+          <a href="/SamuelConstantini_CV.pdf" target="_blank" class="btn-primary">Download CV</a>
+          <a href="https://calendar.app.google/ZWTTGpSPjc5kdbyU8" target="_blank" class="btn-secondary">Book a call</a>
+        </div>
+      </div>
+      <div class="about-hero-image">
+        <!-- Replace with your photo -->
+        <div class="photo-placeholder">Your photo here</div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="about-section">
+      <h2>Experience</h2>
+      <div class="timeline">
+        {experience.map(job => (
+          <div class="timeline-item">
+            <div class="timeline-header">
+              <div>
+                <h3>{job.role}</h3>
+                <span class="timeline-company">{job.company}</span>
+              </div>
+              <span class="timeline-period">{job.period}</span>
+            </div>
+            <ul class="timeline-highlights">
+              {job.highlights.map(h => <li>{h}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="about-section">
+      <h2>Skills & Tools</h2>
+      <div class="skills-grid">
+        {skills.map(s => (
+          <div class="skill-card">
+            <h3>{s.label}</h3>
+            <p>{s.items}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Languages -->
+    <section class="about-section">
+      <h2>Languages</h2>
+      <div class="languages-grid">
+        <div class="language-item"><span class="lang-name">English</span><span class="lang-level">Fluent</span></div>
+        <div class="language-item"><span class="lang-name">Portuguese</span><span class="lang-level">Native</span></div>
+        <div class="language-item"><span class="lang-name">Spanish</span><span class="lang-level">Fluent</span></div>
+        <div class="language-item"><span class="lang-name">German</span><span class="lang-level">Intermediate</span></div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section class="about-section">
+      <h2>Education</h2>
+      <div class="timeline">
+        {education.map(e => (
+          <div class="timeline-item">
+            <div class="timeline-header">
+              <div>
+                <h3>{e.degree}</h3>
+                <span class="timeline-company">{e.school}</span>
+              </div>
+              <span class="timeline-period">{e.period}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+  </div>
+</BaseLayout>
+
+<style>
+  .about-wrapper {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 4rem 2rem 6rem;
+  }
+
+  /* Hero */
+  .about-hero {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 4rem;
+    align-items: start;
+    margin-bottom: 5rem;
+    padding-bottom: 5rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .about-hero-text h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.5rem;
+  }
+
+  .about-tagline {
+    font-size: 1rem;
+    color: var(--color-accent-warm);
+    font-weight: 600;
+    margin-bottom: 1.5rem !important;
+  }
+
+  .about-hero-text p {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: #3a3a3a;
+    margin-bottom: 1.25rem;
+  }
+
+  .about-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--color-accent-warm);
+    color: #fff;
+    padding: 0.75rem 1.75rem;
+    border-radius: 2rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background 0.2s;
+  }
+
+  .btn-primary:hover { background: #9a5038; }
+
+  .btn-secondary {
+    padding: 0.75rem 1.75rem;
+    border-radius: 2rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: 1.5px solid var(--color-border);
+    transition: border-color 0.2s;
+  }
+
+  .btn-secondary:hover { border-color: var(--color-text); }
+
+  .photo-placeholder {
+    background: #e8e4de;
+    border-radius: 1.5rem;
+    aspect-ratio: 3/4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+  }
+
+  /* Sections */
+  .about-section {
+    margin-bottom: 4rem;
+    padding-bottom: 4rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .about-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+  }
+
+  .about-section h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 2rem;
+  }
+
+  /* Timeline */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .timeline-item {
+    padding-left: 1.25rem;
+    border-left: 2px solid var(--color-border);
+  }
+
+  .timeline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .timeline-header h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  .timeline-company {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--color-accent-warm);
+    font-weight: 500;
+    margin-top: 0.2rem;
+  }
+
+  .timeline-period {
+    font-size: 0.82rem;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .timeline-highlights {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .timeline-highlights li {
+    font-size: 0.92rem;
+    color: #3a3a3a;
+    line-height: 1.6;
+    padding-left: 1rem;
+    position: relative;
+  }
+
+  .timeline-highlights li::before {
+    content: "–";
+    position: absolute;
+    left: 0;
+    color: var(--color-text-muted);
+  }
+
+  /* Skills */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+
+  .skill-card {
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    padding: 1.25rem 1.5rem;
+  }
+
+  .skill-card h3 {
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .skill-card p {
+    font-size: 0.9rem;
+    color: #3a3a3a;
+    line-height: 1.6;
+  }
+
+  /* Languages */
+  .languages-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+
+  .language-item {
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .lang-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  .lang-level {
+    font-size: 0.82rem;
+    color: var(--color-text-muted);
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .about-hero {
+      grid-template-columns: 1fr;
+    }
+
+    .about-hero-image {
+      order: -1;
+      max-width: 240px;
+    }
+
+    .skills-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .languages-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .about-wrapper {
+      padding: 2.5rem 1.25rem 4rem;
+    }
+  }
+</style>
