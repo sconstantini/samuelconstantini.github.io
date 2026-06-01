@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import aboutImg from '../assets/images/about.jpg';
 
 const experience = [
   {
@@ -86,8 +88,7 @@ const education = [
         </div>
       </div>
       <div class="about-hero-image">
-        <!-- Replace with your photo -->
-        <div class="photo-placeholder">Your photo here</div>
+        <Image src={aboutImg} alt="Samuel Constantini" class="about-photo" />
       </div>
     </section>
 
@@ -226,15 +227,12 @@ const education = [
 
   .btn-secondary:hover { border-color: var(--color-text); }
 
-  .photo-placeholder {
-    background: #e8e4de;
+  .about-photo {
     border-radius: 1.5rem;
+    width: 100%;
+    height: auto;
     aspect-ratio: 3/4;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--color-text-muted);
-    font-size: 0.9rem;
+    object-fit: cover;
   }
 
   /* Sections */
