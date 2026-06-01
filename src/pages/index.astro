@@ -5,6 +5,25 @@ import { Image } from 'astro:assets';
 import profileImg from '../assets/images/profile.jpg';
 import approachImg from '../assets/images/approach.jpg';
 
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Samuel Constantini",
+  "jobTitle": "Key Account Manager",
+  "url": "https://samuelconstantini.com",
+  "sameAs": [
+    "https://www.linkedin.com/in/samuelconstantini",
+    "https://github.com/sconstantini"
+  ],
+  "knowsLanguage": ["English", "Portuguese", "Spanish", "German"],
+  "knowsAbout": ["Key Account Management", "B2B SaaS", "Enterprise Sales", "Customer Success", "CRM", "Data Analysis"],
+  "description": "Key Account Manager with 10+ years of experience in B2B enterprise sales, customer success, and revenue growth. Managed Fortune 500 accounts including Coca-Cola, Walmart, AB InBev, and Nestlé.",
+  "alumniOf": [
+    { "@type": "CollegeOrUniversity", "name": "Universidade Federal de Itajubá" },
+    { "@type": "CollegeOrUniversity", "name": "Universität Duisburg-Essen" }
+  ]
+};
+
 const posts = (await getCollection('blog')).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 ).slice(0, 3);
@@ -50,6 +69,7 @@ const testimonials = [
   title="Samuel Constantini | Key Account Manager"
   description="Thoughts on KAM, SaaS, and technology by Samuel Constantini."
 >
+  <script type="application/ld+json" set:html={JSON.stringify(personSchema)} slot="head" />
 
   <!-- Hero -->
   <section class="hero">
