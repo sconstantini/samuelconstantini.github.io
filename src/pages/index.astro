@@ -1,0 +1,478 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import profileImg from '../assets/images/profile.jpg';
+import approachImg from '../assets/images/approach.jpg';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+).slice(0, 3);
+
+const stats = [
+  {
+    value: '10+',
+    label: 'Years in Customer-Facing',
+    sub: 'Account Management, Sales & Sales Engineering',
+  },
+  {
+    value: '13',
+    label: 'Fortune 500 Companies',
+    sub: 'Coca-Cola, Walmart, AB InBev, Nestlé, Merck & more',
+  },
+  {
+    value: '3',
+    label: 'Languages',
+    sub: 'English, Portuguese & Spanish',
+  },
+];
+
+const testimonials = [
+  {
+    quote: "Sam seamlessly wore multiple hats — KAM, Sales, Data Analyst, and Technical Trainer — always stepping up to fill gaps. A strategic, customer-centric professional who drives retention and delivers excellence.",
+    name: "Natallia Zelman",
+    role: "Executive & International Search | Global HR & Talent Acquisition",
+  },
+  {
+    quote: "Samuel taught me a great deal about the commercial space. He has a remarkable ability to motivate people, bring innovation, and leverage data intelligence for operations.",
+    name: "Sarah Duarte",
+    role: "Consultant & Advisor | New Business | Portfolio Management",
+  },
+  {
+    quote: "Samuel thinks outside the box and pursues excellence. He led the team through a critical moment — setting KPIs that helped manage demand — and received recognition from both leadership and the client.",
+    name: "Vinícius Tolentino",
+    role: "Senior Procurement Analyst | Accenture",
+  },
+];
+---
+
+<BaseLayout
+  title="Samuel Constantini | Key Account Manager"
+  description="Thoughts on KAM, SaaS, and technology by Samuel Constantini."
+>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Hi, I'm Samuel.</h1>
+      <p class="hero-sub">
+        Key Account Manager helping companies grow and nurture long-term
+        relationships with strategic accounts through consultative, data-driven approaches.
+      </p>
+      <div class="hero-actions">
+        <a href="https://calendar.app.google/ZWTTGpSPjc5kdbyU8" target="_blank" class="btn-primary">Book a call</a>
+        <a href="/blog" class="btn-secondary">Read the blog</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <Image src={profileImg} alt="Samuel Constantini" class="hero-photo" />
+    </div>
+  </section>
+
+  <!-- Approach -->
+  <section class="approach">
+    <div class="section">
+      <div class="approach-grid">
+        <Image src={approachImg} alt="Samuel Constantini working" class="approach-photo" />
+        <div class="approach-text">
+          <h2>My approach to KAM</h2>
+          <div class="approach-item">
+            <h3>Strategic</h3>
+            <p>I treat every account as a partnership, not a transaction. Understanding the client's business goals is the foundation of everything I do.</p>
+          </div>
+          <div class="approach-item">
+            <h3>Data-driven</h3>
+            <p>From QBRs to health scores, I use data to anticipate risks and identify expansion opportunities before they become obvious.</p>
+          </div>
+          <div class="approach-item">
+            <h3>Human-first</h3>
+            <p>Behind every account is a person. Trust is built through consistency, transparency, and genuine care for the client's success.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="section-dark">
+    <div class="section stats-grid">
+      {stats.map(stat => (
+        <div class="stat">
+          <span class="stat-value">{stat.value}</span>
+          <span class="stat-label">{stat.label}</span>
+          <span class="stat-sub">{stat.sub}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- Recent Posts -->
+  <section class="section">
+    <h2 class="section-title">Recent posts</h2>
+    <div class="posts-grid">
+      {posts.map(post => (
+        <a href={`/blog/${post.id}`} class="post-card">
+          <div class="post-card-tags">
+            {post.data.tags?.map(tag => (
+              <span class="tag">{tag}</span>
+            ))}
+          </div>
+          <h3>{post.data.title}</h3>
+          <p>{post.data.description}</p>
+          <time datetime={post.data.pubDate.toISOString()}>
+            {post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+          </time>
+        </a>
+      ))}
+    </div>
+    <div class="section-footer">
+      <a href="/blog" class="btn-secondary">View all posts</a>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <div class="section-dark">
+    <div class="section">
+      <h2 class="section-title light">What people say</h2>
+      <div class="testimonials-grid">
+        {testimonials.map(t => (
+          <div class="testimonial">
+            <p class="testimonial-quote">"{t.quote}"</p>
+            <p class="testimonial-author">{t.name}</p>
+            <p class="testimonial-role">{t.role}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-text">
+      <h2>Let's connect!</h2>
+      <p>Book a free 30-minute call to talk about SaaS, KAM strategy, or how I can help your team.</p>
+      <a href="https://calendar.app.google/ZWTTGpSPjc5kdbyU8" target="_blank" class="btn-primary">Schedule a meeting</a>
+    </div>
+    <div class="cta-image-placeholder">Image</div>
+  </section>
+
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .hero {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 5rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    max-width: 480px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .hero-photo {
+    border-radius: 1.5rem;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    background: var(--color-accent-warm);
+    color: #fff;
+    padding: 0.75rem 1.75rem;
+    border-radius: 2rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background 0.2s;
+  }
+
+  .btn-primary:hover {
+    background: #9a5038;
+  }
+
+  .btn-secondary {
+    padding: 0.75rem 1.75rem;
+    border-radius: 2rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: 1.5px solid var(--color-border);
+    transition: border-color 0.2s;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--color-text);
+  }
+
+  /* Approach */
+  .approach {
+    background: #fff;
+    width: 100%;
+  }
+
+  .approach-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .approach-photo {
+    border-radius: 1rem;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+  }
+
+  .approach-text h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 2rem;
+  }
+
+  .approach-item {
+    margin-bottom: 1.75rem;
+  }
+
+  .approach-item h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+
+  .approach-item p {
+    color: var(--color-text-muted);
+    line-height: 1.6;
+  }
+
+  /* Stats */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    text-align: center;
+  }
+
+  .stat-value {
+    display: block;
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .stat-label {
+    display: block;
+    font-size: 0.95rem;
+    color: #ddd;
+    margin-top: 0.25rem;
+    font-weight: 600;
+  }
+
+  .stat-sub {
+    display: block;
+    font-size: 0.8rem;
+    color: #888;
+    margin-top: 0.3rem;
+    line-height: 1.4;
+  }
+
+  /* Posts */
+  .section-title {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 2.5rem;
+  }
+
+  .section-title.light {
+    color: #fff;
+  }
+
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .post-card {
+    background: #fff;
+    border-radius: 1rem;
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    border: 1px solid var(--color-border);
+    transition: box-shadow 0.2s;
+  }
+
+  .post-card:hover {
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+
+  .post-card h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .post-card p {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    line-height: 1.5;
+    flex: 1;
+  }
+
+  .post-card time {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+  }
+
+  .post-card-tags {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    padding: 0.2rem 0.6rem;
+    border-radius: 2rem;
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+  }
+
+  .section-footer {
+    margin-top: 2.5rem;
+    text-align: center;
+  }
+
+  /* Testimonials */
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .testimonial {
+    padding: 2rem;
+    border: 1px solid #333;
+    border-radius: 1rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .testimonial-quote {
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: #ccc;
+    margin-bottom: 1.5rem;
+    flex: 1;
+  }
+
+  .testimonial-author {
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  .testimonial-role {
+    font-size: 0.8rem;
+    color: #888;
+    margin-top: 0.2rem;
+    line-height: 1.4;
+  }
+
+  /* CTA */
+  .cta-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 400px;
+  }
+
+  .cta-text {
+    background: var(--color-accent-warm);
+    color: #fff;
+    padding: 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.25rem;
+  }
+
+  .cta-text h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .cta-text p {
+    font-size: 1rem;
+    line-height: 1.6;
+    opacity: 0.9;
+  }
+
+  .cta-text .btn-primary {
+    background: #fff;
+    color: var(--color-accent-warm);
+    align-self: flex-start;
+  }
+
+  .cta-text .btn-primary:hover {
+    background: #f0ebe8;
+  }
+
+  .cta-image-placeholder {
+    background: #d4cfc8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+    font-size: 0.9rem;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .hero,
+    .approach-grid,
+    .stats-grid,
+    .posts-grid,
+    .testimonials-grid,
+    .cta-section {
+      grid-template-columns: 1fr;
+    }
+
+    .hero {
+      padding: 3rem 1.5rem;
+    }
+
+    .cta-image-placeholder {
+      min-height: 250px;
+    }
+  }
+</style>
