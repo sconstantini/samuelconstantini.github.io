@@ -11,6 +11,7 @@ const shortLinks = {
   wellfound: { source: 'wellfound', medium: 'profile' },
   cv: { source: 'cv', medium: 'pdf' },
   mail: { source: 'email', medium: 'signature' },
+  gh: { source: 'github', medium: 'profile' },
 };
 
 const redirects = Object.fromEntries(
