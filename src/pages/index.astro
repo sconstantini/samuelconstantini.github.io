@@ -80,7 +80,7 @@ const testimonials = [
         relationships with strategic accounts through consultative, data-driven approaches.
       </p>
       <div class="hero-actions">
-        <a href="https://calendar.app.google/ZWTTGpSPjc5kdbyU8" target="_blank" class="btn-primary">Book a call</a>
+        <a href="https://calendar.app.google/ZWTTGpSPjc5kdbyU8" target="_blank" class="btn-primary" data-umami-event="book-call-click" data-umami-event-location="hero">Book a call</a>
         <a href="/blog" class="btn-secondary">Read the blog</a>
       </div>
     </div>
@@ -171,9 +171,24 @@ const testimonials = [
     <div class="cta-text">
       <h2>Let's connect!</h2>
       <p>Book a free 30-minute call to talk about SaaS, KAM strategy, or how I can help your team.</p>
-      <a href="https://calendar.app.google/ZWTTGpSPjc5kdbyU8" target="_blank" class="btn-primary">Schedule a meeting</a>
+      <a href="https://calendar.app.google/ZWTTGpSPjc5kdbyU8" target="_blank" class="btn-primary" data-umami-event="book-call-click" data-umami-event-location="cta">Schedule a meeting</a>
     </div>
-    <div class="cta-image-placeholder">Image</div>
+    <div class="cta-contact">
+      <h3>Prefer a quick message?</h3>
+      <p>Recruiters and hiring managers: reach me directly. Based in São Paulo, open to relocation.</p>
+      <a href="mailto:samuelv.constantini@gmail.com" class="contact-link" data-umami-event="email-click" data-umami-event-location="cta">
+        <span class="contact-label">Email</span>
+        <span class="contact-value">samuelv.constantini@gmail.com</span>
+      </a>
+      <a href="https://wa.me/5531992039346" target="_blank" class="contact-link" data-umami-event="whatsapp-click" data-umami-event-location="cta">
+        <span class="contact-label">WhatsApp</span>
+        <span class="contact-value">+55 31 99203-9346</span>
+      </a>
+      <a href="/SamuelConstantini_CV.pdf" target="_blank" class="contact-link" data-umami-event="cv-download" data-umami-event-location="cta">
+        <span class="contact-label">Resume</span>
+        <span class="contact-value">Download CV (PDF)</span>
+      </a>
+    </div>
   </section>
 
 </BaseLayout>
@@ -467,13 +482,52 @@ const testimonials = [
     background: #f0ebe8;
   }
 
-  .cta-image-placeholder {
-    background: #d4cfc8;
+  .cta-contact {
+    background: #fff;
+    padding: 4rem;
     display: flex;
-    align-items: center;
+    flex-direction: column;
     justify-content: center;
-    color: #999;
-    font-size: 0.9rem;
+    gap: 1rem;
+  }
+
+  .cta-contact h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .cta-contact p {
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    margin-bottom: 0.5rem;
+  }
+
+  .contact-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.9rem 1.25rem;
+    border: 1.5px solid var(--color-border);
+    border-radius: 0.75rem;
+    transition: border-color 0.2s;
+  }
+
+  .contact-link:hover {
+    border-color: var(--color-accent-warm);
+  }
+
+  .contact-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-accent-warm);
+  }
+
+  .contact-value {
+    font-weight: 600;
+    word-break: break-all;
   }
 
   /* Responsive */
@@ -491,8 +545,9 @@ const testimonials = [
       padding: 3rem 1.5rem;
     }
 
-    .cta-image-placeholder {
-      min-height: 250px;
+    .cta-text,
+    .cta-contact {
+      padding: 3rem 1.5rem;
     }
   }
 </style>
