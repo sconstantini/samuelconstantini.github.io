@@ -10,6 +10,10 @@ interface Props {
 const { title, description, image = '/images/og-default.jpg' } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImageURL = new URL(image, Astro.site);
+
+// Umami Analytics (cloud.umami.is) — paste the Website ID from the Umami dashboard
+const UMAMI_WEBSITE_ID = 'e4f96f40-9268-494c-8afe-4d10cd44f73e';
+const loadUmami = import.meta.env.PROD && UMAMI_WEBSITE_ID !== '';
 ---
 
 <html lang="en">
@@ -43,6 +47,18 @@ const ogImageURL = new URL(image, Astro.site);
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <title>{title}</title>
+
+    <!-- Umami Analytics (cookie-free) -->
+    {loadUmami && (
+      <script
+        is:inline
+        defer
+        src="https://cloud.umami.is/script.js"
+        data-website-id={UMAMI_WEBSITE_ID}
+        data-domains="samuelconstantini.com"
+      ></script>
+    )}
+
     <slot name="head" />
   </head>
   <body>
