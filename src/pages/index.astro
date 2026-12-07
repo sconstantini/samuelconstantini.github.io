@@ -140,7 +140,7 @@ const testimonials = [
           <h3>{post.data.title}</h3>
           <p>{post.data.description}</p>
           <time datetime={post.data.pubDate.toISOString()}>
-            {post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+            {post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}
           </time>
         </a>
       ))}

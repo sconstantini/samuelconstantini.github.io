@@ -65,7 +65,7 @@ const allTags = [...new Set(posts.flatMap(p => p.data.tags ?? []))].sort();
           <h2>{post.data.title}</h2>
           <p>{post.data.description}</p>
           <time datetime={post.data.pubDate.toISOString()}>
-            {post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+            {post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}
           </time>
         </a>
       ))}
